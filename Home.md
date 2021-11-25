@@ -4,7 +4,7 @@
 
 This list gives an overview of all modules available inside the contrib repository. 
 
-* [ARM CPU Plugin](../blob/master/modules/arm_plugin) -- allows performing deep neural networks inference on ARM CPUs, using OpenVINO API.
+* [IE ARM CPU Plugin](../blob/master/modules/arm_plugin) -- allows performing deep neural networks inference on ARM CPUs, using OpenVINO API.
 * [Inference Engine Java API](../blob/master/modules/java_api) -- provides Java wrappers for Inference Engine public API.
 * [PyTorch extensions for Model Optimizer](../blob/master/modules/mo_pytorch) -- native PyTorch to OpenVINO IR converter
 
@@ -27,7 +27,7 @@ $ cmake -DIE_EXTRA_MODULES=<openvino_contrib>/modules -DBUILD_java_api=OFF <open
 
 Additional build instructions are available for the following modules:
 
-* [**arm_plugin**](../blob/master/modules/arm_plugin/README.md)
+* [**IE ARM CPU Plugin**](ArmPluginBuilding)
 
 ## Update the repository documentation
 In order to keep a clean overview containing all contributed modules, the following files need to be created/adapted:
