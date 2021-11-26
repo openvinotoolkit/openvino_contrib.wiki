@@ -1,7 +1,7 @@
 ## Build the Sample Applications
 You could verify IE ARM CPU plugin by running [OpenVINO™ samples]. You can find samples in `samples` directory.
 
-To build the C or C++ sample applications for Linux, go to the `<INSTALL_DIR>/samples/c` or <INSTALL_DIR>/samples/cpp directory, respectively, and run the build_samples.sh script:
+To build the C or C++ sample applications for Linux, go to the `<INSTALL_DIR>/samples/c` or `<INSTALL_DIR>/samples/cpp` directory, respectively, and run the build_samples.sh script:
 ```
 ./build_samples.sh
 ```
