@@ -1,8 +1,6 @@
-# How to build OpenVINO™ ARM CPU plugin
-
 OpenVINO™ ARM CPU plugin is not included in Intel® Distribution of OpenVINO™. To use the plugin, it should be built from source code.
 
-### Approach #1: build OpenCV, OpenVINO™ and the plugin using pre-configured Dockerfile (cross-compiling, the preferred way)
+## Approach #1: build OpenCV, OpenVINO™ and the plugin using pre-configured Dockerfile (cross-compiling, the preferred way)
 OpenVINO™ and ARM CPU plugin could be built in Docker* container for 32-bit Debian* [Stretch](Dockerfile.RPi32_stretch),
 [Buster](Dockerfile.RPi32_buster) and [64-bit](Dockerfile.RPi64_bionic) Ubuntu*:
 
@@ -44,7 +42,7 @@ docker container run --rm -ti --tmpfs /armcpu_plugin:rw -v $PWD:/remote \
 > * *WITH_OMZ_DEMO* builds C++ Open Model Zoo demos (ON by default)
 6. Extract the archive to target ARM platform
 
-### Approach #2: build OpenVINO™ and the plugin without OpenCV using Docker* (cross-compiling)
+## Approach #2: build OpenVINO™ and the plugin without OpenCV using Docker* (cross-compiling)
 
 1. Clone `openvino` and `openvino_contrib` repositories:
 ```
@@ -81,7 +79,7 @@ mkdir build && cd build
 
 As soon as `make` command is finished you can find the resulting OpenVINO™ binaries in the `openvino/bin/armv7l/Release` and the plugin `libarmPlugin.so` in `openvino/bin/armv7l/Release/lib`.
 
-### Approach #3: build OpenVINO™ and the plugin without OpenCV on ARM platform (native compiling)
+## Approach #3: build OpenVINO™ and the plugin without OpenCV on ARM platform (native compiling)
 In order to build the plugin, you must prebuild OpenVINO™ package from source using [this guideline](https://github.com/openvinotoolkit/openvino/wiki/BuildingCode#building-for-different-oses).
 
 Afterwards plugin build procedure is as following:
