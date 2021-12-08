@@ -1,4 +1,13 @@
+# Contents
+- [Introduction](#introduction)
+- [Building for Linux](#building-for-linux)
+- [Building for macOS](#building-for-macos)
+
+# Introduction
+
 OpenVINO™ ARM CPU plugin is not included in Intel® Distribution of OpenVINO™. To use the plugin, it should be built from source code.
+
+# Building for Linux
 
 ## Approach #1: build OpenCV, OpenVINO™ and the plugin using pre-configured Dockerfile (cross-compiling, the preferred way)
 OpenVINO™ and ARM CPU plugin could be built in Docker* container for 32-bit Debian* [Stretch](Dockerfile.RPi32_stretch),
@@ -105,4 +114,60 @@ mkdir build && cd build
 ```
 cmake -DInferenceEngineDeveloperPackage_DIR=<path to OpenVINO package build folder> -DCMAKE_BUILD_TYPE=Release .. && make
 ```
-> **NOTE**: Use `-DARM_COMPUTE_SCONS_JOBS=N` cmake flag to speedup building of ArmCompute library via N simultaneously executed build jobs.
+> **NOTE**: Use `-DARM_COMPUTE_SCONS_JOBS=N` cmake flag to speed up the building of ArmCompute library via N simultaneously executed build jobs.
+
+# Building for macOS
+
+> **NOTE**: macOS build procedure has been validated on Apple Mac M1 with macOS 11.1 only. 
+
+1. Clone `openvino` and `openvino_contrib` repositories:
+```
+git clone --recurse-submodules --shallow-submodules --depth 1 --branch=master https://github.com/openvinotoolkit/openvino.git
+git clone --recurse-submodules --shallow-submodules --depth 1 --branch=master https://github.com/openvinotoolkit/openvino_contrib.git 
+```
+2. Save build directory:
+```
+root_dir=$(pwd)
+```
+3. There is [an issue](https://github.com/ARM-software/ComputeLibrary/issues/925) in the current ACL release which causes build errors on M1. To avoid this issue [the specific ACL patch](https://review.mlplatform.org/c/ml/ComputeLibrary/+/6706) should be applied: 
+```
+cd openvino_contrib/modules/arm_plugin/thirdparty/ComputeLibrary
+wget "https://review.mlplatform.org/changes/ml%2FComputeLibrary~6706/revisions/4/patch?zip" -O patch.zip
+unzip patch.zip
+git apply 48f2615.diff
+```
+4. Configure Python environment:
+```
+cd $root_dir
+python3 -m pip install --upgrade pip
+pip3 install virtualenv
+virtualenv -ppython3 venv
+source venv/bin/activate
+pip3 install -r openvino_contrib/modules/arm_plugin/requirements_apple_m1.txt
+pip3 install --no-binary=h5py h5py
+pip3 install tensorflow-macos --no-dependencies
+```
+5. Build OpenVINO and ARM plugin:
+```
+mkdir ie_build
+cd ie_build
+cmake -G Ninja \
+      -DCMAKE_BUILD_TYPE=Release \
+      -DENABLE_BEH_TESTS=OFF \
+      -DENABLE_CLDNN=OFF \
+      -DENABLE_FUNCTIONAL_TESTS=OFF \
+      -DENABLE_MKL_DNN=ON \
+      -DENABLE_TESTS=OFF \
+      -DENABLE_SAMPLES=ON \
+      -DENABLE_PYTHON=ON \
+      -DENABLE_MYRIAD=OFF \
+      -DCMAKE_INSTALL_PREFIX=$root_dir/install_ie \
+      -DPYTHON_EXECUTABLE=$root_dir/venv/bin/python \
+      -DTHREADING=SEQ \
+      -DIE_EXTRA_MODULES=$root_dir/openvino_contrib/modules/arm_plugin \
+      -DARM_COMPUTE_SCONS_JOBS=4 \
+      -DPYTHON_LIBRARY=/Library/Frameworks/Python.framework/Versions/Current/lib \
+      $root_dir/openvino
+cmake --build . --
+ninja install
+```
