@@ -171,3 +171,4 @@ cmake -G Ninja \
 cmake --build . --
 ninja install
 ```
+The final package of OpenVINO with ARM plugin is available at `$root_dir/install_ie`
