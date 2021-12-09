@@ -143,9 +143,7 @@ python3 -m pip install --upgrade pip
 pip3 install virtualenv
 virtualenv -ppython3 venv
 source venv/bin/activate
-pip3 install -r openvino_contrib/modules/arm_plugin/requirements_apple_m1.txt
-pip3 install --no-binary=h5py h5py
-pip3 install tensorflow-macos --no-dependencies
+pip3 install pybind11
 ```
 5. Build OpenVINO and ARM plugin:
 ```
