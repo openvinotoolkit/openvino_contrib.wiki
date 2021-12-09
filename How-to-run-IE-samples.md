@@ -1,5 +1,5 @@
 ## Build the Sample Applications
-You could verify IE ARM CPU plugin by running [OpenVINO™ samples]. You can find samples in `samples` directory.
+You could verify IE ARM CPU plugin by running [OpenVINO™ samples](https://docs.openvinotoolkit.org/latest/openvino_docs_IE_DG_Samples_Overview.html). You can find samples in `samples` directory.
 
 To build the C or C++ sample applications for Linux, go to the `<INSTALL_DIR>/samples/c` or `<INSTALL_DIR>/samples/cpp` directory, respectively, and run the build_samples.sh script:
 ```
@@ -18,5 +18,4 @@ source <INSTALL_DIR>/setupvars.sh
 > NOTE: The OpenVINO environment variables are removed when you close the shell. As an option, you can permanently set the environment variables by adding the command `source <INSTALL_DIR>/setupvars.sh` to the file `~/.bashrc`.
 
 You are ready to run sample applications. Each sample application supports `-h` flag which prints help message and usage examples.
-
-[OpenVINO™ samples]:https://docs.openvinotoolkit.org/latest/openvino_docs_IE_DG_Samples_Overview.html
+To run OMZ demos you may use videos and photos from [here](https://storage.openvinotoolkit.org/data/test_data/) and [here](https://github.com/intel-iot-devkit/sample-videos).
