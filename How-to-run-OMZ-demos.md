@@ -25,5 +25,6 @@ source <INSTALL_DIR>/setupvars.sh
 > NOTE: The OpenVINO environment variables are removed when you close the shell. As an option, you can permanently set the environment variables by adding the command `source <INSTALL_DIR>/setupvars.sh` to the file `~/.bashrc`.
 
 You are ready to run OMZ demos. Each demo application supports `-h` flag which prints help message and usage examples.
+To run OMZ demos you may use videos and photos from [here](https://storage.openvinotoolkit.org/data/test_data/) and [here](https://github.com/intel-iot-devkit/sample-videos).
 
 [OMZ demos]:https://github.com/openvinotoolkit/open_model_zoo/tree/master/demos
