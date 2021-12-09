@@ -8,7 +8,7 @@ source <INSTALL_DIR>/setupvars.sh
 ```
 2. Clone OMZ repository:
 ```
-git clone --recurse-submodules --single-branch --branch=master https://github.com/openvinotoolkit/openv_model_zoo.git
+git clone --recurse-submodules --single-branch --branch=master https://github.com/openvinotoolkit/open_model_zoo.git
 ```
 3. Go to `open_model_zoo\demos` directory and run the build_demos.sh script:
 ```
