@@ -27,7 +27,7 @@ $ cmake -DIE_EXTRA_MODULES=<openvino_contrib>/modules -DBUILD_java_api=OFF <open
 
 Additional build instructions are available for the following modules:
 
-* [**IE ARM CPU Plugin**](ArmPluginBuilding)
+* [IE ARM CPU Plugin](How-to-build-ARM-CPU-plugin)
 
 ## Update the repository documentation
 In order to keep a clean overview containing all contributed modules, the following files need to be created/adapted:
