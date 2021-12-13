@@ -170,3 +170,6 @@ cmake --build . --
 ninja install
 ```
 The final package of OpenVINO with ARM plugin is available at `$root_dir/install_ie`
+
+## Known limitations on macOS
+* Operations with FP16 data are not supported: [ACL#944](https://github.com/ARM-software/ComputeLibrary/issues/944)
