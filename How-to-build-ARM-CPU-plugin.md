@@ -122,7 +122,7 @@ cmake -DInferenceEngineDeveloperPackage_DIR=<path to OpenVINO package build fold
 
 1. Clone `openvino` and `openvino_contrib` repositories:
 ```
-git clone --recurse-submodules --shallow-submodules --depth 1 --branch=master https://github.com/openvinotoolkit/openvino.git
+git clone --recurse-submodules --shallow-submodules --depth 1 --branch=master https://github.com/openvinotoolkit/openvino.git && \
 git clone --recurse-submodules --shallow-submodules --depth 1 --branch=master https://github.com/openvinotoolkit/openvino_contrib.git 
 ```
 2. Save build directory:
@@ -131,24 +131,24 @@ root_dir=$(pwd)
 ```
 3. There is [an issue](https://github.com/ARM-software/ComputeLibrary/issues/925) in the current ACL release which causes build errors on M1. To avoid this issue [the specific ACL patch](https://review.mlplatform.org/c/ml/ComputeLibrary/+/6706) should be applied: 
 ```
-cd openvino_contrib/modules/arm_plugin/thirdparty/ComputeLibrary
-wget "https://review.mlplatform.org/changes/ml%2FComputeLibrary~6706/revisions/4/patch?zip" -O patch.zip
-unzip patch.zip
+cd openvino_contrib/modules/arm_plugin/thirdparty/ComputeLibrary && \
+wget "https://review.mlplatform.org/changes/ml%2FComputeLibrary~6706/revisions/4/patch?zip" -O patch.zip && \
+unzip patch.zip && \
 git apply 48f2615.diff
 ```
 4. Configure Python environment:
 ```
-cd $root_dir
-python3 -m pip install --upgrade pip
-pip3 install virtualenv
-virtualenv -ppython3 venv
-source venv/bin/activate
+cd $root_dir && \
+python3 -m pip install --upgrade pip && \
+pip3 install virtualenv && \
+virtualenv -ppython3 venv && \
+source venv/bin/activate && \
 pip3 install pybind11
 ```
 5. Build OpenVINO and ARM plugin:
 ```
-mkdir ie_build
-cd ie_build
+mkdir ie_build ?? \
+cd ie_build ?? \
 cmake -G Ninja \
       -DCMAKE_BUILD_TYPE=Release \
       -DENABLE_BEH_TESTS=OFF \
@@ -158,15 +158,15 @@ cmake -G Ninja \
       -DENABLE_TESTS=OFF \
       -DENABLE_SAMPLES=ON \
       -DENABLE_PYTHON=ON \
-      -DENABLE_MYRIAD=OFF \
+      -DENABLE_INTEL_MYRIAD=OFF \
       -DCMAKE_INSTALL_PREFIX=$root_dir/install_ie \
       -DPYTHON_EXECUTABLE=$root_dir/venv/bin/python \
       -DTHREADING=SEQ \
       -DIE_EXTRA_MODULES=$root_dir/openvino_contrib/modules/arm_plugin \
       -DARM_COMPUTE_SCONS_JOBS=4 \
       -DPYTHON_LIBRARY=/Library/Frameworks/Python.framework/Versions/Current/lib \
-      $root_dir/openvino
-cmake --build . --
+      $root_dir/openvino && \
+cmake --build . -- && \
 ninja install
 ```
 The final package of OpenVINO with ARM plugin is available at `$root_dir/install_ie`
