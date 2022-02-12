@@ -18,7 +18,7 @@ The semantics match corresponding nGraph operation classes declared in `namespac
 | [Assign](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/infrastructure/Assign_3.md)                                                                                    | Not Supported |
 | [Atan](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/arithmetic/Atan_1.md)                                                                                            | Supported**   |
 | [Atanh](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/arithmetic/Atanh_3.md)                                                                                          | Supported**   |
-| [AvgPool](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/pooling/AvgPool_1.md)                                                                                         | Supported***  |
+| [AvgPool](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/pooling/AvgPool_1.md)                                                                                         | Supported*  |
 | [BatchNormInference](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/normalization/BatchNormInference_5.md)                                                             | Supported     |
 | [BatchToSpace](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/movement/BatchToSpace_2.md)                                                                              | Supported*    |
 | [BinaryConvolution](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/convolution/BinaryConvolution_1.md)                                                                 | Not Supported |
@@ -178,6 +178,7 @@ The semantics match corresponding nGraph operation classes declared in `namespac
 
 ## Known Layers Limitations <a name="toc"></a>
 
+* `'AvgPool'` layer is supported via arm_compute library for 4D input tensor and via reference implementation for another cases.
 * `'BatchToSpace'` layer is supported 4D tensors only and constant nodes: `block_shape` with `N` = 1 and `C`= 1, `crops_begin` with zero values and `crops_end` with zero values.
 * `'Convert'` layer is supported via arm_compute library with configuration: src data type -> dst data type
     - U8  -> U16, S16, S32
