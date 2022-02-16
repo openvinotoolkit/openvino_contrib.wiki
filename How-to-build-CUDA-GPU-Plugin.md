@@ -8,6 +8,7 @@ OpenVINO™ CUDA plugin is not included into Intel® Distribution of OpenVINO™
 
 # Building for Linux
 
+## How to build
 In order to build the plugin, you must prebuild OpenVINO™ package from source using [this guideline](https://github.com/openvinotoolkit/openvino/wiki/BuildingCode#building-for-different-oses).
 
 Afterwards plugin build procedure is as following:
