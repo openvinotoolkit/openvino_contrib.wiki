@@ -1,1 +1,17 @@
-This is a changelog page for Optimum OpenVINO [module](https://github.com/openvinotoolkit/openvino_contrib/tree/master/modules/optimum)
+This is a changelog page for Optimum OpenVINO [module](https://github.com/openvinotoolkit/openvino_contrib/tree/master/modules/optimum) - an extension for Hugging Face [Transformers](https://github.com/huggingface/transformers) library.
+
+## v0.0.2
+* Added support for old version of Transformers library (2.11.0)
+* Cache TensorFlow converted models for faster initialization
+* Support dynamic shapes API from OpenVINO >= 2022.1
+* Split NNCF and Runtime required dependencies
+
+## v0.0.1
+Initial release of [OpenVINO](https://github.com/openvinotoolkit/openvino) extension of Hugging Face [Transformers](https://github.com/huggingface/transformers). Designed as [Optimum](https://github.com/huggingface/optimum).
+
+* OpenVINO runtime
+  * `OVAutoModelForMaskedLM`
+  * `OVAutoModelWithLMHead`
+  * `OVAutoModelForQuestionAnswering`
+  * `OVAutoModelForSequenceClassification`
+* NNCF for training
