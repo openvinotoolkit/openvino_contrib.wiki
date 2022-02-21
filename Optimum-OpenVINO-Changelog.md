@@ -1,0 +1,1 @@
+This is a changelog page for Optimum OpenVINO [module](https://github.com/openvinotoolkit/openvino_contrib/tree/master/modules/optimum)
