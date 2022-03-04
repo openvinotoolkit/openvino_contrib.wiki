@@ -1,4 +1,6 @@
-This is a changelog page for Optimum OpenVINO [module](https://github.com/openvinotoolkit/openvino_contrib/tree/master/modules/optimum) - an extension for Hugging Face [Transformers](https://github.com/huggingface/transformers) library.
+This is a changelog page for OpenVINO&trade; Integration with Optimum* [module](https://github.com/openvinotoolkit/openvino_contrib/tree/master/modules/optimum) - an extension for Hugging Face [Transformers](https://github.com/huggingface/transformers) library.
+
+> *Other names and brands may be claimed as the property of others.
 
 ## [v0.0.2](https://github.com/dkurt/optimum-openvino/releases/tag/v0.0.2)
 * Added support for old version of Transformers library (2.11.0)
