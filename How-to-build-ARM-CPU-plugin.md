@@ -27,7 +27,7 @@ docker image build -t arm-plugin -f Dockerfile.RPi32_buster .
 ```
 4. Build the plugin in Docker* container:
 
-Build process is performed by `/arm_cpu_plugin_build.sh` script executed inside `/arm_cpu_plugin_build` directory (default container command to execute).
+Build process is performed by `/arm_cpu_plugin_build.sh` script executed inside `/arm_cpu_plugin` directory (default container command to execute).
 All intermediate results and build artifacts are stored inside working directory.
 
 So one could either mount the whole working directory to get all results stored outside of the container:
