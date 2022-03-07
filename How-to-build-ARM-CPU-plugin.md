@@ -17,9 +17,9 @@ OpenVINO™ and ARM CPU plugin could be built in Docker* container for 32-bit De
 ```
 git clone --recurse-submodules --single-branch --branch=master https://github.com/openvinotoolkit/openvino_contrib.git 
 ```
-2.  Go to plugin directory:
+2.  Go to plugin's docker files directory:
  ```
-cd openvino_contrib/modules/arm_plugin
+cd openvino_contrib/modules/arm_plugin/dockerfiles
 ```
 3. Build a Docker* image:
 ```
@@ -27,20 +27,20 @@ docker image build -t arm-plugin -f Dockerfile.RPi32_buster .
 ```
 4. Build the plugin in Docker* container:
 
-Build process is performed by `/armplg_build.sh` script executed inside `/armcpu_plugin` directory (default container command to execute).
+Build process is performed by `/arm_cpu_plugin_build.sh` script executed inside `/arm_cpu_plugin_build` directory (default container command to execute).
 All intermediate results and build artifacts are stored inside working directory.
 
 So one could either mount the whole working directory to get all results stored outside of the container:
 ```
 mkdir build
-docker container run --rm -ti -v $PWD/build:/armcpu_plugin arm-plugin
+docker container run --rm -ti -v $PWD/build:/arm_cpu_plugin arm-plugin
 ```
 or export only the archive with artifacts:
 ```
-docker container run --rm -ti --tmpfs /armcpu_plugin:rw -v $PWD:/remote \
-                     arm-plugin sh -c "sh /armplg_build.sh && cp ./OV_ARM_package.tar.gz /remote"
+docker container run --rm -ti --tmpfs /arm_cpu_plugin:rw -v $PWD:/remote \
+                     arm-plugin sh -c "sh /arm_cpu_plugin_build.sh && cp ./OV_ARM_package.tar.gz /remote"
 ```
-> **NOTE**: There are a few environment variables that control `/armplg_build.sh` script execution.
+> **NOTE**: There are a few environment variables that control `/arm_cpu_plugin_build.sh` script execution.
 >
 > * *BUILD_JOBS* controls number of threads for simultaneous compilation
 > * *BUILD_TYPE* controls Debug/Release configuration (Release by default)
