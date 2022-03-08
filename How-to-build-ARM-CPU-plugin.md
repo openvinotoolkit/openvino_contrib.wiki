@@ -17,13 +17,13 @@ OpenVINO™ and ARM CPU plugin could be built in Docker* container for 32-bit De
 ```
 git clone --recurse-submodules --single-branch --branch=master https://github.com/openvinotoolkit/openvino_contrib.git 
 ```
-2.  Go to plugin's docker files directory:
+2.  Go to ARM CPU plugin directory:
  ```
-cd openvino_contrib/modules/arm_plugin/dockerfiles
+cd openvino_contrib/modules/arm_plugin
 ```
 3. Build a Docker* image:
 ```
-docker image build -t arm-plugin -f Dockerfile.RPi32_buster .
+docker image build -t arm-plugin -f dockerfiles/Dockerfile.RPi32_buster .
 ```
 4. Build the plugin in Docker* container:
 
