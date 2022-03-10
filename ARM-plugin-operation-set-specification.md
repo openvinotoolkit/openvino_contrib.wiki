@@ -93,7 +93,7 @@ The semantics match corresponding nGraph operation classes declared in `namespac
 | [LSTMSequence](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/sequence/LSTMSequence_1.md)                                                                              | Supported**   |
 | [MatMul](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/matrix/MatMul_1.md)                                                                                            | Supported     |
 | [MaxPool-1](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/pooling/MaxPool_1.md)                                                                                         | Supported*  |
-| [MaxPool-8](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/pooling/MaxPool_8.md)                                                                                         | Supported**    |
+| [MaxPool-8](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/pooling/MaxPool_8.md)                                                                                         | Supported*    |
 | [Maximum](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/arithmetic/Maximum_1.md)                                                                                      | Supported     |
 | [Minimum](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/arithmetic/Minimum_1.md)                                                                                      | Supported     |
 | [Mish](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/activation/Mish_4.md)                                                                                            | Supported     |
@@ -150,7 +150,8 @@ The semantics match corresponding nGraph operation classes declared in `namespac
 | [Sign](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/arithmetic/Sign_1.md)                                                                                            | Supported     |
 | [Sin](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/arithmetic/Sin_1.md)                                                                                              | Supported     |
 | [Sinh](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/arithmetic/Sinh_1.md)                                                                                            | Supported**   |
-| [SoftMax](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/activation/SoftMax_1.md)                                                                                      | Supported     |
+| [SoftMax-1](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/activation/SoftMax_1.md)                                                                                      | Supported     |
+| [SoftMax-8](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/activation/SoftMax_8.md)                                                                                      | Supported     |
 | [SoftPlus](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/activation/SoftPlus_4.md)                                                                                    | Supported     |
 | [SpaceToBatch](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/movement/SpaceToBatch_2.md)                                                                              | Supported*    |
 | [SpaceToDepth](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/movement/SpaceToDepth_1.md)                                                                              | Supported*    |
@@ -196,6 +197,7 @@ The semantics match corresponding nGraph operation classes declared in `namespac
 * `'LessEqual'` doesn't support `broadcast` for inputs.
 * `'LRN'` layer is supported `axes = {1}` or `axes = {2, 3}` only.
 * `'MaxPool-1'` layer is supported via arm_compute library for 4D input tensor and via reference implementation for another cases.
+* `'MaxPool-8'` layer is supported via arm_compute library for 4D input tensor and `kernel = {2, 2}` and `dilations = {1, 1}`, for another cases layer is implemented via `ngraph::reference`.
 * `'Mod'` layer is supported for FP32 only.
 * `'MVN'` layer is supported via arm_compute library for 2D inputs and `false` value of `'normalize_variance'` and `false` value of `'across_channels'`, for another cases layer is implemented via `ngraph::reference`.
 * `'Normalize'` layer is supported via arm_compute library with `MAX` value of `'eps_mode'` and `axes = {2 | 3}`, and for `ADD` value of `'eps_mode'` layer uses `'DecomposeNormalizeL2Add'`, for another cases layer is implemented via `ngraph::reference`.
