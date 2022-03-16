@@ -2,6 +2,12 @@ This is a changelog page for OpenVINO&trade; Integration with Optimum* [module](
 
 > *Other names and brands may be claimed as the property of others.
 
+## :construction: v0.0.3 :construction:
+* Add `OVMBartForConditionalGeneration` model support (consists of encoder and decoder parts)
+* Add a workaround for Protobuf limitation with 2GB during ONNX export
+* Make batch dimension dynamic with OpenVINO 2022.1
+* Fix serialization for 2022.1
+
 ## [v0.0.2](https://github.com/dkurt/optimum-openvino/releases/tag/v0.0.2)
 * Added support for old version of Transformers library (2.11.0)
 * Cache TensorFlow converted models for faster initialization
