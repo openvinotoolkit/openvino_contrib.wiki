@@ -6,7 +6,7 @@ This is a changelog page for OpenVINO&trade; Integration with Optimum* [module](
 * Audio Classification quantization example (Wav2Vec2)
 * Do not remove ONNX model at NNCF save stage
 * IR and PyTorch model inference with `OVAutoModelForAudioClassification`
-* Add `OVMBartForConditionalGeneration` model support (consists of encoder and decoder parts)
+* Add `OVMBartForConditionalGeneration` model support (language translation)
 * Add a workaround for Protobuf limitation with 2GB during ONNX export
 * Make batch dimension dynamic with OpenVINO 2022.1
 * Fix serialization for 2022.1
