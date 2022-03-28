@@ -173,3 +173,52 @@ The final package of OpenVINO with ARM plugin is available at `$root_dir/install
 
 ## Known limitations on macOS
 * Operations with FP16 data are not supported: [ACL#944](https://github.com/ARM-software/ComputeLibrary/issues/944)
+
+# Cross-compiling for Android OS
+
+1. Create work directory:
+```
+mkdir openvino_android
+export WORK_DIR="$(pwd)/openvino_android"
+```
+2. Clone `openvino` and `openvino_contrib` repositories:
+```
+git clone --recurse https://github.com/openvinotoolkit/openvino.git "$WORK_DIR/openvino"
+git clone --recurse https://github.com/openvinotoolkit/openvino_contrib.git "$WORK_DIR/openvino_contrib"
+```
+3. Download Android NDK and set environment for it
+```
+mkdir "$WORK_DIR/android-tools"
+wget https://dl.google.com/android/repository/commandlinetools-linux-7583922_latest.zip
+unzip commandlinetools-linux-7583922_latest.zip
+yes | ./cmdline-tools/bin/sdkmanager --sdk_root="$WORK_DIR/android-tools" --licenses
+./cmdline-tools/bin/sdkmanager --sdk_root="$WORK_DIR/android-tools" --install "ndk-bundle"
+```
+4. Build OpenVINO and ARM plugin for ARM64:
+```
+mkdir "$WORK_DIR/openvino_build" "$WORK_DIR/openvino_install"
+cmake -GNinja \
+      -DVERBOSE_BUILD=ON \
+      -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_TOOLCHAIN_FILE="$WORK_DIR/android-tools/ndk-bundle/build/cmake/android.toolchain.cmake" \
+      -DANDROID_ABI=arm64-v8a \
+      -DANDROID_STL=c++_shared \
+      -DANDROID_PLATFORM=29 \
+      -DENABLE_SAMPLES=ON \
+      -DENABLE_INTEL_MYRIAD=OFF \
+      -DENABLE_INTEL_MYRIAD_COMMON=OFF \
+      -DBUILD_java_api=ON \
+      -DTHREADING=SEQ \
+      -DIE_EXTRA_MODULES="$WORK_DIR/openvino_contrib/modules" \
+      -DARM_COMPUTE_SCONS_JOBS=$(nproc) \
+      -DCMAKE_INSTALL_PREFIX="$WORK_DIR/openvino_install" \
+      -B "$WORK_DIR/openvino_build" -S "$WORK_DIR/openvino"
+ninja -C "$WORK_DIR/openvino_build"
+ninja -C "$WORK_DIR/openvino_build" install
+```
+The libraries and binaries of OpenVINO with ARM plugin on Android is available at `$WORK_DIR/openvino_install`
+
+For create Android application (Android Studio):
+* Please find `*.so` libraries for `jniLibs/arm64-v8a` at `$WORK_DIR/openvino_install/runtime/lib/aarch64`
+* Please find `*.jar` libraries for `app/libs` at `$WORK_DIR/openvino_install/runtime/lib/aarch64`
+* Please find `libc++_shared.so` at `$WORK_DIR/android-tools/ndk-bundle/sources/cxx-stl/llvm-libc++/libs/arm64-v8a/libc++_shared.so`
