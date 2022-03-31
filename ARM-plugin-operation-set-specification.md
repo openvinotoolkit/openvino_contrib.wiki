@@ -41,7 +41,8 @@ The semantics match corresponding nGraph operation classes declared in `namespac
 | [DeformableConvolution](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/convolution/DeformableConvolution_1.md)                                                         | Not Supported |
 | [DeformablePSROIPooling](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/detection/DeformablePSROIPooling_1.md)                                                         | Not Supported |
 | [DepthToSpace](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/movement/DepthToSpace_1.md)                                                                              | Supported*    |
-| [DetectionOutput](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/detection/DetectionOutput_1.md)                                                                       | Supported**   |
+| [DetectionOutput-1](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/detection/DetectionOutput_1.md)                                                                       | Supported**   |
+| [DetectionOutput-8](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/detection/DetectionOutput_8.md)                                                                       | Supported**   |
 | [DFT](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/signals/DFT_7.md)                                                                                                 | Supported**   |
 | [Divide](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/arithmetic/Divide_1.md)                                                                                        | Supported     |
 | [Elu](https://github.com/openvinotoolkit/openvino/blob/master/docs/ops/activation/Elu_1.md)                                                                                              | Supported     |
