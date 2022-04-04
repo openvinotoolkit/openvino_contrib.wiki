@@ -26,6 +26,12 @@ cd openvino_contrib/modules/arm_plugin
 ```
 docker image build -t arm-plugin -f dockerfiles/Dockerfile.RPi32_buster .
 ```
+> **NOTE**: There are several Dokerfiles available: 
+> * Dockerfile.RPi32_buster - 32-bit Docker 10 (Buster)
+> * Dockerfile.RPi32_stretch - 32-bit Docker 9 (Stretch)
+> * Dockerfile.RPi64_bionic - 64-bit Ubuntu 18.04 (Bionic)
+> * Dockerfile.RPi64_focal - 64-bit Ubuntu 20.04 (Focal)
+
 4. Build the plugin in Docker* container:
 
 Build process is performed by `/arm_cpu_plugin_build.sh` script executed inside `/arm_cpu_plugin` directory (default container command to execute).
