@@ -154,8 +154,8 @@ pip3 install pybind11
 ```
 5. Build OpenVINO and ARM plugin:
 ```
-mkdir ie_build ?? \
-cd ie_build ?? \
+mkdir ie_build && \
+cd ie_build && \
 cmake -G Ninja \
       -DCMAKE_BUILD_TYPE=Release \
       -DENABLE_BEH_TESTS=OFF \
