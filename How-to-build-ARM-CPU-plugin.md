@@ -65,7 +65,7 @@ docker container run --rm -ti --tmpfs /arm_cpu_plugin:rw -v $PWD:/remote \
 git clone --recurse-submodules --single-branch --branch=master https://github.com/openvinotoolkit/openvino.git 
 git clone --recurse-submodules --single-branch --branch=master https://github.com/openvinotoolkit/openvino_contrib.git 
 ```
-2. Build `ie_cross_armhf` image by performing the 3rd and the 4th steps of [the guideline].
+2. Build `ie_cross_armhf` image by performing the 3rd and the 4th steps of [the guideline](https://github.com/openvinotoolkit/openvino/wiki/BuildingForRaspbianStretchOS#cross-compilation-using-docker).
 3. Run Docker* container with mounted both `openvino` and `openvino_contrib` repositories:
 ```
 docker container run --rm -it -v /absolute/path/to/openvino:/openvino \
