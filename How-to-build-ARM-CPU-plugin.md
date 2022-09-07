@@ -126,7 +126,13 @@ cmake -DInferenceEngineDeveloperPackage_DIR=<path to OpenVINO package build fold
 # Building for macOS
 
 > **NOTE**: macOS build procedure has been validated on Apple Mac M1 with macOS 11.1 only. 
-
+0. Install home-brew:
+```
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/armplugin/.zprofile
+eval "$(/opt/homebrew/bin/brew shellenv)"
+brew install make ninja scons
+```
 1. Clone `openvino` and `openvino_contrib` repositories:
 ```
 git clone --recurse-submodules --shallow-submodules --depth 1 --branch=master https://github.com/openvinotoolkit/openvino.git && \
@@ -150,7 +156,7 @@ python3 -m pip install --upgrade pip && \
 pip3 install virtualenv && \
 virtualenv -ppython3 venv && \
 source venv/bin/activate && \
-pip3 install pybind11
+pip3 install pybind11 python
 ```
 5. Build OpenVINO and ARM plugin:
 ```
