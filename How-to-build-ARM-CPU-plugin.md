@@ -156,7 +156,7 @@ python3 -m pip install --upgrade pip && \
 pip3 install virtualenv && \
 virtualenv -ppython3 venv && \
 source venv/bin/activate && \
-pip3 install pybind11 python
+pip3 install pybind11 cython
 ```
 5. Build OpenVINO and ARM plugin:
 ```
