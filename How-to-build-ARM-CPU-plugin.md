@@ -126,28 +126,22 @@ cmake -DInferenceEngineDeveloperPackage_DIR=<path to OpenVINO package build fold
 # Building for macOS
 
 > **NOTE**: macOS build procedure has been validated on Apple Mac M1 with macOS 11.1 only. 
-0. Install home-brew:
+1. Install home-brew:
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/armplugin/.zprofile
 eval "$(/opt/homebrew/bin/brew shellenv)"
 brew install make ninja scons
+brew reinstall python
 ```
-1. Clone `openvino` and `openvino_contrib` repositories:
+2. Clone `openvino` and `openvino_contrib` repositories:
 ```
 git clone --recurse-submodules --shallow-submodules --depth 1 --branch=master https://github.com/openvinotoolkit/openvino.git && \
 git clone --recurse-submodules --shallow-submodules --depth 1 --branch=master https://github.com/openvinotoolkit/openvino_contrib.git 
 ```
-2. Save build directory:
+3. Save build directory:
 ```
 root_dir=$(pwd)
-```
-3. There is [an issue](https://github.com/ARM-software/ComputeLibrary/issues/925) in the current ACL release which causes build errors on M1. To avoid this issue [the specific ACL patch](https://review.mlplatform.org/c/ml/ComputeLibrary/+/6706) should be applied: 
-```
-cd openvino_contrib/modules/arm_plugin/thirdparty/ComputeLibrary && \
-wget "https://review.mlplatform.org/changes/ml%2FComputeLibrary~6706/revisions/4/patch?zip" -O patch.zip && \
-unzip patch.zip && \
-git apply 48f2615.diff
 ```
 4. Configure Python environment:
 ```
@@ -173,11 +167,12 @@ cmake -G Ninja \
       -DENABLE_PYTHON=ON \
       -DENABLE_INTEL_MYRIAD=OFF \
       -DCMAKE_INSTALL_PREFIX=$root_dir/install_ie \
-      -DPYTHON_EXECUTABLE=$root_dir/venv/bin/python \
       -DTHREADING=SEQ \
       -DIE_EXTRA_MODULES=$root_dir/openvino_contrib/modules/arm_plugin \
       -DARM_COMPUTE_SCONS_JOBS=4 \
-      -DPYTHON_LIBRARY=/Library/Frameworks/Python.framework/Versions/Current/lib \
+      -DPYTHON_EXECUTABLE=/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.8/bin/python3 \
+      -DPYTHON_LIBRARY=/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.8/lib \
+      -DPYTHON_INCLUDE_DIRS=/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.8/include \
       $root_dir/openvino && \
 cmake --build . -- && \
 ninja install
