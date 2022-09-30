@@ -158,10 +158,6 @@ mkdir ie_build && \
 cd ie_build && \
 cmake -G Ninja \
       -DCMAKE_BUILD_TYPE=Release \
-      -DENABLE_BEH_TESTS=OFF \
-      -DENABLE_CLDNN=OFF \
-      -DENABLE_FUNCTIONAL_TESTS=OFF \
-      -DENABLE_MKL_DNN=ON \
       -DENABLE_TESTS=OFF \
       -DENABLE_SAMPLES=ON \
       -DENABLE_PYTHON=ON \
