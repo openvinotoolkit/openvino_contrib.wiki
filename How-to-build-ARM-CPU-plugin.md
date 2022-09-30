@@ -161,7 +161,6 @@ cmake -G Ninja \
       -DENABLE_TESTS=OFF \
       -DENABLE_SAMPLES=ON \
       -DENABLE_PYTHON=ON \
-      -DENABLE_INTEL_MYRIAD=OFF \
       -DCMAKE_INSTALL_PREFIX=$root_dir/install_ie \
       -DTHREADING=SEQ \
       -DIE_EXTRA_MODULES=$root_dir/openvino_contrib/modules/arm_plugin \
@@ -174,6 +173,8 @@ cmake --build . -- && \
 ninja install
 ```
 The final package of OpenVINO with ARM plugin is available at `$root_dir/install_ie`
+
+> **NOTE**: Apple silicon build procedure is also described in [OpenVINO wiki](https://github.com/openvinotoolkit/openvino/wiki/BuildingForMacOS_arm64). 
 
 # Building for Android OS
 
