@@ -4,8 +4,8 @@
 
 This list gives an overview of all modules available inside the contrib repository. 
 
-* [IE ARM CPU Plugin](../blob/master/modules/arm_plugin) -- allows performing deep neural networks inference on ARM CPUs, using OpenVINO API.
-* [Inference Engine Java API](../blob/master/modules/java_api) -- provides Java wrappers for Inference Engine public API.
+* [ARM CPU Plugin](../blob/master/modules/arm_plugin) -- allows performing deep neural models inference on ARM CPUs, using OpenVINO Runtime API.
+* [OpenVINO Java API](../blob/master/modules/java_api) -- provides Java wrappers for OpenVINO Runtime API.
 * [PyTorch extensions for Model Optimizer](../blob/master/modules/mo_pytorch) -- native PyTorch to OpenVINO IR converter
 
 ## How to build OpenVINO with extra modules
@@ -15,19 +15,19 @@ Here is the CMake command for you:
 
 ```sh
 $ cd <openvino_build_directory>
-$ cmake -DIE_EXTRA_MODULES=<openvino_contrib>/modules <openvino_source_directory>
+$ cmake -DOPENVINO_EXTRA_MODULES=<openvino_contrib>/modules <openvino_source_directory>
 $ cmake --build . -j8
 ```
 
 As the result, OpenVINO will be built in the `openvino_build_directory` with all modules from `openvino_contrib` repository. To disable specific modules, use CMake's `BUILD_<module_name>` boolean options. Like in this example:
 
 ```sh
-$ cmake -DIE_EXTRA_MODULES=<openvino_contrib>/modules -DBUILD_java_api=OFF <openvino_source_directory>
+$ cmake -DOPENVINO_EXTRA_MODULES=<openvino_contrib>/modules -DBUILD_java_api=OFF <openvino_source_directory>
 ```
 
 Additional build instructions are available for the following modules:
 
-* [IE ARM CPU Plugin](How-to-build-ARM-CPU-plugin)
+* [ARM CPU Plugin](How-to-build-ARM-CPU-plugin)
 
 ## Update the repository documentation
 In order to keep a clean overview containing all contributed modules, the following files need to be created/adapted:
