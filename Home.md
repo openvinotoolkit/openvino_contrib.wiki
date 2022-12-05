@@ -5,6 +5,7 @@
 This list gives an overview of all modules available inside the contrib repository. 
 
 * [ARM CPU Plugin](../blob/master/modules/arm_plugin) -- allows performing deep neural models inference on ARM CPUs, using OpenVINO Runtime API.
+* [NVIDIA GPU Plugin](../blob/master/modules/nvidia_plugin) -- allows performing deep neural models inference on NVIDIA GPUs, using OpenVINO Runtime API.
 * [OpenVINO Java API](../blob/master/modules/java_api) -- provides Java wrappers for OpenVINO Runtime API.
 * [PyTorch extensions for Model Optimizer](../blob/master/modules/mo_pytorch) -- native PyTorch to OpenVINO IR converter
 
