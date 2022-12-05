@@ -4,7 +4,7 @@
 
 # Introduction
 
-OpenVINO™ CUDA plugin is not included into Intel® Distribution of OpenVINO™. To use the plugin, it should be built from source code.
+OpenVINO™ NVIDIA GPU plugin is not included into Intel® Distribution of OpenVINO™. To use the plugin, it should be built from source code.
 
 # Building for Linux
 
@@ -38,7 +38,7 @@ git clone --recurse-submodules --single-branch --branch=master https://github.co
 ```
 7. Go to plugin directory:
 ```bash
-cd openvino_contrib/modules/cuda_plugin
+cd openvino_contrib/modules/nvidia_plugin
 git checkout develop
 ```
 8. Prepare a build folder:
@@ -49,13 +49,13 @@ mkdir build && cd build
 
     First of all, switch OpenVINO™ to tag _2021.4_ and then build it according the instruction [How to build](https://github.com/openvinotoolkit/openvino/wiki#how-to-build)
 
-    Then build CUDA Plugin with one of 2 options:
+    Then build NVIDIA GPU Plugin with one of 2 options:
 - Using `build.sh`
 
   Setup the following environment variables:
   ```bash
   export OPENVINO_HOME=<OpenVINO source directory>
-  export OPENVINO_CONTRIB=<OpenVINOContrib packages source directory>
+  export OPENVINO_CONTRIB=<OpenVINO Contrib packages source directory>
   export OPENVINO_BUILD_PATH=<OpenVINO build directory>
   ```
   
@@ -70,12 +70,12 @@ mkdir build && cd build
   # For old build delete old configuration, generate new one and then build
   ../build.sh --rebuild
   ```
-- Using _InferenceEngineDeveloperPackage_
+- Using _OpenVINODeveloperPackage_
   
   Run the following command:
   ```bash
-  cmake -DInferenceEngineDeveloperPackage_DIR=<path to OpenVINO package build folder> -DCMAKE_BUILD_TYPE=Release ..
-  cmake --build . --target CUDAPlugin -j `nproc`
+  cmake -DOpenVINODeveloperPackage_DIR=<path to OpenVINO package build folder> -DCMAKE_BUILD_TYPE=Release ..
+  cmake --build . --target openvino_nvidia_gpu_plugin -j `nproc`
   ```
 
 ## Docker support
@@ -90,17 +90,17 @@ su $USER # Relogin for current user
 2. Download all `*.deb` packages for CUDA and put them in one folder
 3. Build docker container:
 ```bash
-CUDA_PACKAGES_PATH=<path to CUDA pakcages> ./docker.sh build
+CUDA_PACKAGES_PATH=<path to CUDA packages> ./docker.sh build
 ```
 
-### Build CUDAPlugin in docker container
-In order to build CUDAPlugin in docker, follow the steps:
+### Build NVIDIA GPU Plugin in docker container
+In order to build NVIDIA GPU Plugin in docker, follow the steps:
 
 1. Enter the docker container:
 ```bash
 docker run --gpus all -it openvino/cudaplugin bin/bash
 ```
-2. Build the OpenVINO and CUDAPlugin according the steps described in [## How to build](#how-to-build),
+2. Build the OpenVINO and NVIDIA GPU Plugin according the steps described in [## How to build](#how-to-build),
    except 3), 4), 5) steps (this packages already installed in image)
 3. Commit all your changes in container:
 ```bash
