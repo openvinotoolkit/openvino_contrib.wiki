@@ -26,10 +26,6 @@ As the result, OpenVINO will be built in the `openvino_build_directory` with all
 $ cmake -DOPENVINO_EXTRA_MODULES=<openvino_contrib>/modules -DBUILD_java_api=OFF <openvino_source_directory>
 ```
 
-Additional build instructions are available for the following modules:
-
-* [ARM CPU Plugin](How-to-build-ARM-CPU-plugin)
-
 ## Update the repository documentation
 In order to keep a clean overview containing all contributed modules, the following files need to be created/adapted:
 
